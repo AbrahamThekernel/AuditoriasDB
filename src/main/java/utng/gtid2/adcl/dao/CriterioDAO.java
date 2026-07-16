@@ -5,16 +5,16 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import utng.gtid2.adcl.modelo.Criterios;
+import utng.gtid2.adcl.modelo.Criterio;
 import utng.gtid2.adcl.conexion.ConexionBD;
 
 public class CriterioDAO {
 
 
-    public List<Criterios> obtenerPorCategoria(int idCategoria)
+    public List<Criterio> obtenerPorCategoria(int idCategoria)
             throws SQLException {
 
-        List<Criterios> lista = new ArrayList<>();
+        List<Criterio> lista = new ArrayList<>();
 
         String sql =
                 "SELECT c.*, "
@@ -49,11 +49,11 @@ public class CriterioDAO {
 
 
 
-    public List<Criterios> listarTodos()
+    public List<Criterio> listarTodos()
             throws SQLException {
 
 
-        List<Criterios> lista = new ArrayList<>();
+        List<Criterio> lista = new ArrayList<>();
 
         String sql =
                 "SELECT c.*, "
@@ -84,7 +84,7 @@ public class CriterioDAO {
 
 
 
-    public void insertar(Criterios c)
+    public void insertar(Criterio c)
             throws SQLException {
 
 
@@ -123,11 +123,11 @@ public class CriterioDAO {
 
 
 
-    private Criterios mapear(ResultSet rs)
+    private Criterio mapear(ResultSet rs)
             throws SQLException {
 
 
-        Criterios c = new Criterios();
+        Criterio c = new Criterio();
 
 
         c.setIdCriterio(

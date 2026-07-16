@@ -1,11 +1,19 @@
 package utng.gtid2.adcl.reportes;
 
+import java.awt.Font;
 import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Map;
 
-import javafx.scene.control.Cell;
-import javafx.scene.text.Font;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.apache.poi.ss.util.CellRangeAddress;
+
 import utng.gtid2.adcl.modelo.Evaluacion;
 
 public class ReporteExcel {
@@ -106,7 +114,6 @@ public class ReporteExcel {
                 case "Cumple" ->
                     celdaCump.setCellStyle(
                         verde);
-
                 case "Parcial" ->
                     celdaCump.setCellStyle(
                         amarillo);

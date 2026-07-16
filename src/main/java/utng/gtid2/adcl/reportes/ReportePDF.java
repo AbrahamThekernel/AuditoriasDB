@@ -3,11 +3,20 @@ package utng.gtid2.adcl.reportes;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.text.StyleConstants.ColorConstants;
+import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.kernel.colors.ColorConstants;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
 
-import javafx.scene.control.Cell;
-import javafx.scene.image.Image;
-import javafx.scene.text.TextAlignment;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Cell;
+import com.itextpdf.layout.element.Image;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Table;
+
+import com.itextpdf.layout.properties.TextAlignment;
+import com.itextpdf.layout.properties.UnitValue;
+
 import utng.gtid2.adcl.modelo.Evaluacion;
 import utng.gtid2.adcl.modelo.Hallazgo;
 import utng.gtid2.adcl.modelo.PlanAccion;

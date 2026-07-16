@@ -19,18 +19,18 @@ import utng.gtid2.adcl.modelo.Categoria;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import utng.gtid2.adcl.modelo.Evaluacion;
-import utng.gtid2.adcl.modelo.Criterios;
+import utng.gtid2.adcl.modelo.Criterio;
 import utng.gtid2.adcl.dao.*;
 
 public class CapturaEvaluacionController {
 
     @FXML private ComboBox<Auditoria> cmbAuditoria;
     @FXML private ComboBox<Categoria> cmbCategoria;
-    @FXML private TableView<Criterios> tblCriterios;
-    @FXML private TableColumn<Criterios, String> colDescripcion;
-    @FXML private TableColumn<Criterios, Double> colPeso;
-    @FXML private TableColumn<Criterios, String> colCumplimiento;
-    @FXML private TableColumn<Criterios, String> colObservaciones;
+    @FXML private TableView<Criterio> tblCriterio;
+    @FXML private TableColumn<Criterio, String> colDescripcion;
+    @FXML private TableColumn<Criterio, Double> colPeso;
+    @FXML private TableColumn<Criterio, String> colCumplimiento;
+    @FXML private TableColumn<Criterio, String> colObservaciones;
 
     private final AuditoriaDAO auditoriaDAO = new AuditoriaDAO();
     private final CategoriaDAO categoriaDAO = new CategoriaDAO();
@@ -100,7 +100,7 @@ public void cargarCriterios() {
         int idAuditoria =
             cmbAuditoria.getValue().getIdAuditoria();
 
-        List<Criterio> criterios =
+        List<Criterio> criterio =
             criterioDAO.obtenerPorCategoria(
                 cmbCategoria.getValue().getIdCategoria());
 
@@ -113,7 +113,7 @@ public void cargarCriterios() {
                     Evaluacion::getIdCriterio,
                     ev -> ev));
 
-        for (Criterio c : criterios) {
+        for (Criterio c : criterio) {
             Evaluacion existente =
                 yaCapturadas.get(c.getIdCriterio());
 
@@ -129,9 +129,9 @@ public void cargarCriterios() {
         }
 
         ObservableList<Criterio> datos =
-            FXCollections.observableArrayList(criterios);
+            FXCollections.observableArrayList(criterio);
 
-        tblCriterios.setItems(datos);
+        tblCriterio.setItems(datos);
 
     } catch (SQLException e) {
         mostrarError(
@@ -142,7 +142,7 @@ public void cargarCriterios() {
 @FXML
 public void guardarEvaluacion() {
     if (cmbAuditoria.getValue() == null
-            || tblCriterios.getItems().isEmpty()) {
+            || tblCriterio.getItems().isEmpty()) {
 
         new Alert(Alert.AlertType.WARNING,
             "Carga primero los criterios de una categoría.")
@@ -154,7 +154,7 @@ public void guardarEvaluacion() {
         int idAuditoria =
             cmbAuditoria.getValue().getIdAuditoria();
 
-        for (Criterios c : tblCriterios.getItems()) {
+        for (Criterio c : tblCriterio.getItems()) {
             Evaluacion e = new Evaluacion();
 
             e.setIdAuditoria(idAuditoria);
@@ -170,7 +170,7 @@ public void guardarEvaluacion() {
         new Alert(
             Alert.AlertType.INFORMATION,
             "Evaluación guardada correctamente ("
-                + tblCriterios.getItems().size()
+                + tblCriterio.getItems().size()
                 + " criterios).")
             .showAndWait();
 

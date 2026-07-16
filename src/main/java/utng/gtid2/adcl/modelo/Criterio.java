@@ -3,7 +3,7 @@ package utng.gtid2.adcl.modelo;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
-public class Criterios {
+public class Criterio {
     private int idCriterio;
     private String idCategoria;
     private String descripcion;
@@ -15,10 +15,10 @@ public class Criterios {
     private final StringProperty observacionesCapturadas = new SimpleStringProperty("");
 
 
-    private Criterios(){}
+    private Criterio(){}
 
 
-    public Criterios(int idCriterio, String idCategoria, String descripcion, double peso) {
+    public Criterio(int idCriterio, String idCategoria, String descripcion, double peso) {
         this.idCriterio = idCriterio;
         this.idCategoria = idCategoria;
         this.descripcion = descripcion;
