@@ -1,6 +1,6 @@
 package utng.gtid2.adcl.reportes;
 
-import java.awt.Font;
+import org.apache.poi.ss.usermodel.Font;
 import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +13,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.ss.util.CellRangeAddress;
-
 import utng.gtid2.adcl.modelo.Evaluacion;
 
 public class ReporteExcel {

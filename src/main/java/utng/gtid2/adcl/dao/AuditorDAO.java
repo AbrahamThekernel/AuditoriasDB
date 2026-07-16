@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 import utng.gtid2.adcl.conexion.ConexionBD;
 import utng.gtid2.adcl.modelo.Auditor;
 

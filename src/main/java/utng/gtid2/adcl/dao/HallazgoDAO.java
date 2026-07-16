@@ -3,9 +3,9 @@ package utng.gtid2.adcl.dao;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-
 import utng.gtid2.adcl.conexion.ConexionBD;
 import utng.gtid2.adcl.modelo.Hallazgo;
 
@@ -124,7 +124,7 @@ public void eliminar(int id)
     }
 }
 
-private Hallazgo mapear(ResultSet rs)
+public Hallazgo mapear(ResultSet rs)
         throws SQLException {
 
     Hallazgo h =

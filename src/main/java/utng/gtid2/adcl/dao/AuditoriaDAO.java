@@ -6,6 +6,9 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.Statement;
+import java.sql.Date;
+import java.sql.Timestamp;
 
 import utng.gtid2.adcl.conexion.ConexionBD;
 import utng.gtid2.adcl.modelo.Auditoria;

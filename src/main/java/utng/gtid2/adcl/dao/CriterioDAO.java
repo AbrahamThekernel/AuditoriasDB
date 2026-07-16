@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import utng.gtid2.adcl.modelo.Criterio;
 import utng.gtid2.adcl.conexion.ConexionBD;
-
+import java.sql.Statement;
+import java.sql.Date;
+import java.sql.Timestamp;
 public class CriterioDAO {
 
 
